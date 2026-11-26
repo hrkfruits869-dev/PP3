@@ -6,184 +6,216 @@
   <title>お話し相手AI</title>
   <style>
     :root {
-      --bg: #f7f4ee;
+      --bg: #f6f3ec;
       --card: #ffffff;
-      --text: #1f2421;
-      --muted: #5c6660;
-      --accent: #2d6a4f;
-      --accent-light: #e6f2ec;
-      --user-bg: #dcebf7;
-      --border: #d8d3c8;
-      --warn-bg: #fff4e5;
-      --warn-border: #e09f3e;
+      --text: #1c221e;
+      --muted: #55605a;
+      --accent: #2b674c;
+      --accent-light: #e7f3ed;
+      --user-bg: #dcebf8;
+      --border: #d7d1c5;
+      --warn-bg: #fff5e6;
+      --warn-border: #d99b38;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-size: 20px;
-      line-height: 1.65;
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 19px;
+      line-height: 1.6;
     }
 
     .app {
-      max-width: 720px;
+      width: 100%;
+      max-width: 680px;
       margin: 0 auto;
-      min-height: 100vh;
-      padding: 20px 16px 32px;
+      min-height: 100dvh;
+      padding: 12px 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     header {
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      margin: 0 0 4px;
+      font-size: 25px;
+      line-height: 1.3;
       color: var(--accent);
     }
 
     .subtitle {
       margin: 0;
-      font-size: 18px;
+      font-size: 16px;
+      line-height: 1.5;
       color: var(--muted);
     }
 
     .notice {
       background: var(--warn-bg);
-      border-left: 6px solid var(--warn-border);
+      border-left: 5px solid var(--warn-border);
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 16px;
-    }
-
-    .chat-box {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      flex: 1;
-      min-height: 320px;
-      max-height: 55vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .msg {
-      padding: 14px 18px;
-      border-radius: 16px;
-      max-width: 88%;
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-
-    .msg.ai {
-      background: var(--accent-light);
-      align-self: flex-start;
-      border: 1px solid #b7d7c8;
-    }
-
-    .msg.user {
-      background: var(--user-bg);
-      align-self: flex-end;
-      border: 1px solid #b8d4ec;
-    }
-
-    .role {
+      padding: 10px 14px;
       font-size: 15px;
-      font-weight: bold;
-      color: var(--muted);
-      margin-bottom: 4px;
+      line-height: 1.5;
     }
 
     .quick-topics {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .chip {
       background: var(--card);
       color: var(--text);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 17px;
+      padding: 8px 14px;
+      font-size: 16px;
+      line-height: 1.3;
       cursor: pointer;
     }
 
-    .chip:hover {
+    .chip:hover,
+    .chip:active {
       border-color: var(--accent);
       background: var(--accent-light);
     }
 
-    .input-area {
+    .chat-box {
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
       padding: 14px;
+      flex: 1;
+      min-height: 280px;
+      max-height: 62dvh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    .msg {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 15px;
+      border-radius: 15px;
+      max-width: 90%;
+      width: fit-content;
+      text-align: left;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      white-space: normal;
+    }
+
+    .msg.ai {
+      background: var(--accent-light);
+      align-self: flex-start;
+      border: 1px solid #b8d8c9;
+    }
+
+    .msg.user {
+      background: var(--user-bg);
+      align-self: flex-end;
+      border: 1px solid #b9d5ee;
+    }
+
+    .role {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .msg-text {
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .input-area {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     textarea {
       width: 100%;
-      min-height: 92px;
-      font-size: 20px;
+      min-height: 76px;
+      max-height: 160px;
+      font-size: 19px;
       line-height: 1.5;
-      padding: 12px 14px;
-      border: 2px solid var(--border);
-      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       font-family: inherit;
       resize: vertical;
     }
 
     textarea:focus {
-      outline: 3px solid var(--accent);
+      outline: 2.5px solid var(--accent);
       border-color: var(--accent);
     }
 
     .actions {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     button.send-btn {
       flex: 1;
-      min-width: 180px;
       background: var(--accent);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 14px 20px;
-      font-size: 21px;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 19px;
       font-weight: bold;
       cursor: pointer;
     }
 
     button.reset-btn {
-      background: #f0eee9;
+      background: #f1efe9;
       color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 16px;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      html, body, .msg-text, textarea, button.send-btn {
+        font-size: 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .msg {
+        max-width: 92%;
+        padding: 11px 14px;
+      }
     }
   </style>
 </head>
@@ -207,7 +239,7 @@
     <main id="chatBox" class="chat-box" aria-live="polite">
       <div class="msg ai">
         <div class="role">お話し相手AI</div>
-        こんにちは。今日はどんなことをお話ししましょうか？ゆっくりで大丈夫ですよ。
+        <div class="msg-text">こんにちは。今日はどんなことをお話ししましょうか？ゆっくりで大丈夫ですよ。</div>
       </div>
     </main>
 
@@ -240,6 +272,7 @@
       roleEl.textContent = roleLabel;
 
       const textEl = document.createElement("div");
+      textEl.className = "msg-text";
       textEl.textContent = text;
 
       wrap.appendChild(roleEl);
